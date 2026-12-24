@@ -7,10 +7,9 @@ import { site } from '../lib/config';
 interface Props {
   title: string;
   description?: string;
-  current?: string;
   asOf?: string;
 }
-const { title, description = site.description, current, asOf } = Astro.props;
+const { title, description = site.description, asOf } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -19,6 +18,10 @@ const { title, description = site.description, current, asOf } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={new URL(Astro.url.pathname, site.url).href} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
@@ -27,7 +30,7 @@ const { title, description = site.description, current, asOf } = Astro.props;
 </head>
 <body>
   <div class="wrap">
-    <Nav current={current} asOf={asOf} />
+    <Nav asOf={asOf} />
     <slot />
     <Footer />
   </div>

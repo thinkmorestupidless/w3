@@ -20,16 +20,132 @@ site:
   wordmark: "think more, stupid"      # the big line on the home page ...
   accent: "less."                     # ... and the word of it set in the accent colour
   # intro: an optional paragraph beside the wordmark
-  description: "thinkmorestupidless: five families of work, rendered from GitHub."
+  description: "thinkmorestupidless ltd: AI enablement and software engineering for software agencies and for businesses new to AI."
   nav:
-    - { label: families, href: "/#families" }
+    - { label: services, href: "/#services" }
+    - { label: work, href: "/work/" }
     - { label: writing, href: "/writing/" }
     - { label: about, href: "/about/" }
+    - { label: contact, href: "/#contact" }
   links:
     - { label: github, href: "https://github.com/thinkmorestupidless" }
     - { label: rss, href: "/rss.xml" }
     - { label: email, href: "mailto:trevor@thinkmorestupidless.com" }
     - { label: "eitheror, the other company", href: "https://eitheror.io" }
+
+# Optional. With a `company:` block the home page is the company's page, written here, and the
+# poster of families moves to /work/. Without one the home page is the poster. Every word of the
+# company page is in this block; nothing about the company is written in src/.
+company:
+  legal: thinkmorestupidless ltd
+  # registration: the line a UK company's website must carry, e.g.
+  #   "Registered in England and Wales, no. 00000000. Registered office: ..."
+  strap: AI enablement and software engineering
+  lede: >-
+    For software agencies whose clients expect more for less, and for businesses that want to
+    work with AI but have not been shown what it can do.
+  actions:
+    - { label: start a conversation, href: "mailto:trevor@thinkmorestupidless.com" }
+    - { label: see the work, href: "/work/" }
+
+  audiences:
+    title: who it is for
+    items:
+      - name: software agencies
+        headline: Your clients expect more for less.
+        text: >-
+          They have read that AI writes the code now, and they would like the invoice to show
+          it. Meanwhile the payroll, the tools and the bench cost what they always did, and
+          handing everyone a licence has not changed what you ship. We work inside your team, on
+          your client work, until agents are part of how you deliver and not a subscription line.
+        points:
+          - where your delivery hours go, and which of them an agent can take
+          - your engineers working with agents on real client code, not a sandbox
+          - senior engineering beside your team when a project needs it
+      - name: businesses new to AI
+        headline: You know it matters. Nobody has shown you what it does.
+        text: >-
+          You do not need a strategy deck or a chatbot on the homepage. You need someone to look
+          at how your business runs and say plainly what AI can do there, what it cannot, and
+          what is still better done with ordinary software. Then to build the first thing, so you
+          can judge it by using it.
+        points:
+          - plain language, your own material, no jargon
+          - a short list of what is worth doing first, and what is not worth doing
+          - something working in front of your people, not a report
+
+  services:
+    title: services
+    note: Six ways to start. Most engagements begin with the first of each three.
+    items:
+      - name: delivery review
+        for: agencies
+        text: >-
+          A short, direct look at how your team gets from a brief to a release: where the hours
+          go, which of them an agent can take, and which it should not be trusted with. You get a
+          written plan, in order, with what each step is worth.
+      - name: team enablement
+        for: agencies
+        text: >-
+          Hands-on with your engineers, in your repositories, on real client work. Context an
+          agent can read, specifications it can build from, review that catches what it gets
+          wrong. Written down, so it is still there after we leave.
+      - name: embedded engineering
+        for: agencies
+        text: >-
+          Senior engineering alongside your team when a project needs more than you have:
+          distributed systems, backend platforms, agentic AI. The same way of working, shown on
+          the job.
+      - name: what is possible
+        for: businesses
+        text: >-
+          A working session in plain language. We look at how your business runs, show you what
+          AI does with your own material, and leave you with a short list: what to do first, and
+          what not to do at all.
+      - name: a first working thing
+        for: businesses
+        text: >-
+          One real problem, small enough to finish, built properly and put in front of the
+          people who will use it. You find out what AI is worth to you by using it.
+      - name: build and run
+        for: businesses
+        text: >-
+          The software itself, engineered to last: tested, documented and yours. AI where it
+          earns its place, conventional software where that is the better answer.
+
+  principles:
+    title: how we work
+    items:
+      - name: The problem first, then the model.
+        text: >-
+          Most of what a business needs is still ordinary software. We say so when it is, and
+          use AI where it does something nothing else can.
+      - name: Shown, not claimed.
+        text: >-
+          What we build for ourselves is public: a platform for agentic AI, the products that
+          run on it, and the notes that keep the agents on track. Read it before you call.
+      - name: Written down, so it stays.
+        text: >-
+          Every engagement leaves a map, the decisions and the traps, written for people and
+          agents alike. Your team keeps working this way without us.
+      - name: The person who scopes it builds it.
+        text: >-
+          thinkmorestupidless ltd is Trevor Burton-McCreadie, with more than twenty years across
+          the stack in manufacturing, food technology, financial services and online gaming. No
+          account manager, no handoff.
+
+  work:
+    title: the work, in the open
+    text: >-
+      Most of this was written with an agent beside it. The site reads it from GitHub every six
+      hours; nothing is tidied up for show.
+    link: { label: all the work, href: "/work/" }
+
+  contact:
+    title: contact
+    headline: Tell us what you are trying to do.
+    text: One email is enough. The answer comes from the person who would do the work.
+    action: { label: trevor@thinkmorestupidless.com, href: "mailto:trevor@thinkmorestupidless.com" }
 
 families:
   - slug: ankka

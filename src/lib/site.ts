@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { families, site, type Family } from './config';
+import { company, families, site, type Family } from './config';
 
 export type RepoEntry = Awaited<ReturnType<typeof getCollection<'repos'>>>[number];
 export type PostEntry = Awaited<ReturnType<typeof getCollection<'posts'>>>[number];
@@ -42,4 +42,4 @@ export const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
 
 export const slugOf = (post: PostEntry): string => post.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
 
-export { families, site };
+export { company, families, site };

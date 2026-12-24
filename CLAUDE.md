@@ -10,6 +10,10 @@ Justfile, push-to-main deploys here instead of tags, sentence-case declarative c
 - `w3.yaml` is the only hand-kept data, and `site:` in it is the only place the owner, domain,
   title, copy, nav and links are written. Do not hardcode an account name, a domain or an email in
   `src/`; read `site` from `src/lib/config.ts`.
+- `company:` in `w3.yaml` is optional and holds every word of the company's home page: the
+  audiences, the services, the principles, the contact. With it the home page is
+  `src/components/Company.astro` and the poster moves to `/work/`; without it the home page is
+  the poster. Change the company's copy there, never in `src/`.
 - A repository's membership comes from its own `w3.yaml`, or from the site's lists for
   repositories that cannot carry one. Do not add a third source of truth; if the site needs a
   fact, read it from GitHub.
