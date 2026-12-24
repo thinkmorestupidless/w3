@@ -1,12 +1,15 @@
 ---
 import { site } from '../lib/config';
-interface Props { current?: string; asOf?: string }
-const { current, asOf } = Astro.props;
+interface Props { asOf?: string }
+const { asOf } = Astro.props;
+// A link is current when the page sits at or under its path; an anchor on the home page never is.
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => !href.includes('#') && href !== '/' && here.startsWith(href.replace(/\/?$/, '/'));
 ---
 <nav class="nav">
   <a href="/" style="font-weight: 500">{site.title}</a>
   <span class="links">
-    {site.nav.map((l) => <a href={l.href} aria-current={current === l.label ? 'page' : undefined}>{l.label}</a>)}
+    {site.nav.map((l) => <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </span>
   <span class="muted">as of {asOf ?? new Date().toISOString().slice(0, 10)}</span>
 </nav>

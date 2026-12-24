@@ -1,0 +1,21 @@
+---
+/** /work/: the poster of families, when the home page belongs to a company. */
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import { company, families, loadPosts, loadRepos, site } from '../lib/site';
+
+export function getStaticPaths() {
+  return company ? [{ params: { work: 'work' } }] : [];
+}
+
+const { repos, notShown, fetchedAt } = await loadRepos();
+const posts = await loadPosts();
+const shown = repos.filter((r) => r.data.kind !== 'private').length;
+---
+<Base title={`work · ${site.title}`} description={company?.work.text} asOf={fetchedAt}>
+  <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: 48px 0 36px 0">
+    <h1 class="display" style="margin: 0; font-size: clamp(56px, 8vw, 96px); flex: 1 1 420px">work</h1>
+    <p style="margin: 0; flex: 0 1 460px; font-size: 15px; line-height: 1.45; color: var(--body)">{shown} public repositories in {families.length} families. {company?.work.text}</p>
+  </header>
+  <Poster repos={repos} notShown={notShown} posts={posts} />
+</Base>

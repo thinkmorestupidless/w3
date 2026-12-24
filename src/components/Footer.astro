@@ -1,8 +1,12 @@
 ---
-import { site } from '../lib/config';
+import { company, site } from '../lib/config';
 ---
 <footer class="foot">
-  <span>rendered from github.com/{site.owner}: a w3.yaml in each repository for its family, tags for releases, pushed-at for last touched. nothing on this site was written for it.</span>
+  {company ? (
+    <span>{company.legal}.{company.registration && ` ${company.registration}`} the work is rendered from github.com/{site.owner}: tags for releases, pushed-at for last touched.</span>
+  ) : (
+    <span>rendered from github.com/{site.owner}: a w3.yaml in each repository for its family, tags for releases, pushed-at for last touched. nothing on this site was written for it.</span>
+  )}
   <span style="display: flex; flex-wrap: wrap; gap: 24px">
     {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
   </span>

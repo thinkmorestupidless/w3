@@ -14,6 +14,9 @@ This repository is the site for `thinkmorestupidless`. Fork it, change `w3.yaml`
 - `w3.yaml` here is the only hand-kept data. `site:` is the identity: owner, domain, title, the
   wordmark, the intro, the nav and the footer links. `families:` are the families of work in the
   order they appear, each with a slug, a name, a one-line label, a thesis and three colours.
+- `company:` is optional. With it the home page speaks for a company: who it is for, its
+  services, how it works and how to reach it, all written in that block, with the families
+  beneath as the proof and the poster at `/work/`. Without it the home page is the poster.
 - A repository joins a family by carrying its own `w3.yaml` at the root of its default branch:
 
   ```yaml

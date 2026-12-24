@@ -1,0 +1,90 @@
+---
+/** The company's home page. Every word comes from `company:` in w3.yaml; the work is read from GitHub. */
+import type { Company } from '../lib/config';
+import { families, familySummary, isoDate, site, slugOf, type PostEntry, type RepoEntry } from '../lib/site';
+
+interface Props { company: Company; repos: RepoEntry[]; posts: PostEntry[] }
+const { company: c, repos, posts } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+const shown = repos.filter((r) => r.data.kind !== 'private').length;
+const latest = posts.slice(0, 3);
+---
+<header class="hero">
+  <p class="kicker">{c.legal} · {c.strap}</p>
+  <h1 class="display">{site.wordmark} <span style="color: var(--red)">{site.accent}</span></h1>
+  <div class="under">
+    <p class="lede">{c.strap}. {c.lede}</p>
+    <div class="actions">
+      {c.actions.map((a, i) => <a class:list={['btn', { ghost: i > 0 }]} href={a.href}>{a.label}</a>)}
+    </div>
+  </div>
+</header>
+
+<section id="for" class="sec">
+  <div class="sec-head"><h2>{c.audiences.title}</h2></div>
+  <div class="panels">
+    {c.audiences.items.map((a, i) => (
+      <article class:list={['panel', { dark: i === 0 }]}>
+        <span class="tag">{n(i)} / {n(c.audiences.items.length - 1)} · {a.name}</span>
+        <h3>{a.headline}</h3>
+        <p>{a.text}</p>
+        {a.points && <ul>{a.points.map((p) => <li>{p}</li>)}</ul>}
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="services" class="sec">
+  <div class="sec-head"><h2>{c.services.title}</h2>{c.services.note && <span>{c.services.note}</span>}</div>
+  {c.services.items.map((s, i) => (
+    <div class="svc">
+      <span class="num">{n(i)}</span>
+      <h3>{s.name}</h3>
+      <p>{s.text}</p>
+      <span class="who">for {s.for}</span>
+    </div>
+  ))}
+</section>
+
+<section id="how" class="sec">
+  <div class="sec-head"><h2>{c.principles.title}</h2></div>
+  <div class="cols">
+    {c.principles.items.map((p) => <div><h3>{p.name}</h3><p>{p.text}</p></div>)}
+  </div>
+</section>
+
+<section id="work" class="sec">
+  <div class="sec-head"><h2>{c.work.title}</h2><a href={c.work.link.href}>{c.work.link.label} →</a></div>
+  <p class="sec-lede">{shown} public repositories in {families.length} families. {c.work.text}</p>
+  <div class="strips">
+    {families.map((f) => {
+      const s = familySummary(repos, f);
+      return (
+        <a class="strip" href={`/families/${f.slug}/`} style={`--bar: ${f.colour}; --bar-text: ${f.text}`}>
+          <span class="name">{f.name}</span>
+          <span class="what">{f.label}</span>
+          <span class="stat">{s.count} repositories · {s.stage} · {s.release}</span>
+        </a>
+      );
+    })}
+  </div>
+  {latest.length > 0 && (
+    <div class="notes">
+      {latest.map((p) => (
+        <a class="idx" href={`/writing/${slugOf(p)}/`}>
+          <span class="d">{isoDate(p.data.date)}</span>
+          <span class="f">{p.data.kind}</span>
+          <span>{p.data.title}</span>
+          <span class="r">{p.data.minutes} min</span>
+        </a>
+      ))}
+    </div>
+  )}
+</section>
+
+<section id="contact" class="contact">
+  <span class="tag">{c.contact.title}</span>
+  <h2 class="display">{c.contact.headline}</h2>
+  <p>{c.contact.text}</p>
+  <a class="mail" href={c.contact.action.href}>{c.contact.action.label}</a>
+</section>

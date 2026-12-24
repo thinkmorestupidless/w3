@@ -16,7 +16,7 @@ const { repos } = await loadRepos();
 const touched = post.data.repos.map((n) => repos.find((r) => r.data.name === n)).filter((r) => r !== undefined);
 const more = (await loadPosts()).filter((p) => p.id !== post.id).slice(0, 5);
 ---
-<Base title={`${post.data.title} · ${site.title}`} description={post.data.summary} current="writing">
+<Base title={`${post.data.title} · ${site.title}`} description={post.data.summary}>
   <div class="mono" style="display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 14px 0 0 0; font-size: 12px; color: var(--muted)">
     <a href="/writing/" style="text-decoration: none">← writing</a>
     <span>post {String(index).padStart(3, '0')} of {String(total).padStart(3, '0')}</span>

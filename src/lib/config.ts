@@ -34,11 +34,27 @@ export type Site = {
   links: Link[];
 };
 
-type ConfigFile = { site: Site; families: Array<Partial<Family> & { slug: string; name: string }> };
+export type Company = {
+  legal: string;
+  registration?: string;
+  strap: string;
+  lede: string;
+  actions: Link[];
+  audiences: { title: string; items: Array<{ name: string; headline: string; text: string; points?: string[] }> };
+  services: { title: string; note?: string; items: Array<{ name: string; for: string; text: string }> };
+  principles: { title: string; items: Array<{ name: string; text: string }> };
+  work: { title: string; text: string; link: Link };
+  contact: { title: string; headline: string; text: string; action: Link };
+};
+
+type ConfigFile = { site: Site; company?: Company; families: Array<Partial<Family> & { slug: string; name: string }> };
 
 const file = parse(raw) as ConfigFile;
 
 export const site: Site = { nav: [], links: [], ...file.site };
+
+/** The company the site speaks for, when there is one; its presence turns the home page into the company's. */
+export const company: Company | undefined = file.company;
 
 export const owner: string = site.owner;
 
